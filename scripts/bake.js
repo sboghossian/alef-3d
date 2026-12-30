@@ -11,9 +11,9 @@ cam.position.set(0, mid + 1.2, tall / 2 / Math.tan((8 * Math.PI) / 180)); cam.lo
 //            mood       above    seconds, frames a second
 const LOOP = { busy: ["working", null, 2.027, 15], idle: ["sleepy", "zzz", 4.19, 12], needsYou: ["alert", "bang", 1.64, 20], done: ["happy", "flag", 3.307, 12], failed: ["worried", "stars", 2.417, 12], scheduled: ["happy", "clock", 3.307, 12] };
 window.bake = async (kind, state, walk) => {
-  let s = 7; Math.random = () => ((s = (s * 16807) % 2147483647) - 1) / 2147483646; // same strip every time
   const [mood, above, secs, fps0] = LOOP[state], fps = walk ? 20 : fps0, n = Math.round((walk ? 0.5984 : secs) * fps), dt = (walk ? 0.5984 : secs) / n;
-  const a = createAlef({ tint: kind, detail: 0.5, above }); a.set({ mood, walk: walk ? 1 : 0 });
+  const a = createAlef({ tint: kind, detail: 0.5, above, seed: 7, calm: true }); // calm: nothing that would not come round again
+  a.set({ mood, walk: walk ? 1 : 0 });
   for (let i = 0; i < 240; i++) a.step(1 / 60);
   scene.add(a.object);
   const strip = new OffscreenCanvas(PX * n, PX), g = strip.getContext("2d"); g.imageSmoothingQuality = "high";
