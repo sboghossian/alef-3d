@@ -1,15 +1,22 @@
 {
   "name": "alef-3d",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
-  "description": "Alef, a furry 3D desktop character in three.js: nine moods, no model files",
+  "description": "Alef, a furry 3D desktop character in three.js: two bodies, fourteen moods, no model files",
   "license": "MIT",
   "type": "module",
   "exports": "./src/alef3d.js",
   "scripts": {
     "build": "node scripts/build.mjs",
-    "bake": "node scripts/bake.mjs"
+    "bake": "node scripts/bake.mjs",
+    "test": "node --test test/*.test.mjs"
   },
-  "peerDependencies": { "three": ">=0.170.0" },
-  "devDependencies": { "esbuild": "^0.25.0", "playwright": "^1.50.0", "three": "0.170.0" }
+  "peerDependencies": {
+    "three": ">=0.170.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0",
+    "playwright": "^1.50.0",
+    "three": "0.170.0"
+  }
 }
